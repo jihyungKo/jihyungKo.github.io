@@ -22,9 +22,9 @@
 <section aria-labelledby="ex-h">
   <h2 id="ex-h">Example<span class="exlab" id="exlab"></span></h2>
   <figure>
-    <div class="play" data-first="1" data-set='[["patchgate_s1.gif","VEX, patch evidence"],["patchgate_s2.gif","VIED + Gate, decoding"],["patchgate_s3.gif","Result"]]'><button type="button" class="arw l" aria-label="Previous stage">‹</button><button type="button" class="arw r" aria-label="Next stage">›</button>
+    <div class="play" data-first="1" data-set='[["patchgate_s1.png","VEX, patch evidence"],["patchgate_s2.gif","VIED + Gate, decoding"],["patchgate_s3.png","Result"]]'><button type="button" class="arw l" aria-label="Previous stage">‹</button><button type="button" class="arw r" aria-label="Next stage">›</button>
     <img src="patchgate_s2.gif" width="1280" height="820" alt="Animation of PatchGate on a photo of a laptop on a desk. Evidence scores for glass, lamp, screen and other objects are read from the image patches. During decoding the logit of book is lowered and the logit of lamp is raised. The gate rejects scissors and keeps glasses. The baseline caption mentions books and scissors that are not in the image, and the PatchGate caption mentions the lamp and the glasses instead."></div>
-    <figcaption>AMBER image 782, LLaVA-v1.5-7B. The decoding stage loops. Use the arrows for the evidence stage and the result. The caption is written word by word, and each object word is checked against the image. The baseline invents <b>books</b> and <b>scissors</b> and leaves out the <b>lamp</b> and the <b>glasses</b>. PatchGate removes the first two and recovers the last two in the same forward pass.</figcaption>
+    <figcaption>AMBER image 782, LLaVA-v1.5-7B. The decoding stage loops. Use the arrows to see the evidence stage and the result. The caption is written word by word, and each object word is checked against the image. The baseline invents <b>books</b> and <b>scissors</b> and leaves out the <b>lamp</b> and the <b>glasses</b>. PatchGate removes the first two and recovers the last two in the same forward pass.</figcaption>
   </figure>
 </section>
 
