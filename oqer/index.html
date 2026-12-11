@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OQER project page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>:root{--acc:#005ab5;--acc-soft:#e4eefa}</style>
+</head>
+<body>
+<main>
+
+<header class="head">
+  <div class="brand"><span class="name">OQER</span><span class="badge">Under Review</span></div>
+  <h1>Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models</h1>
+  <p class="lede">Quantizing a vision-language model to 3 bits changes some of the answers its full-precision version gave. OQER adds a small correction that brings those answers back.</p>
+  <p class="meta"><b>Jihyung Ko, Sanghyun Jo, Kyungsu Kim†</b><br>Seoul National University · † corresponding author</p>
+  <div class="links"><span>arXiv · soon</span><span>Code · on publication</span></div>
+</header>
+
+<section aria-labelledby="ex-h">
+  <h2 id="ex-h">Example<span class="exlab" id="exlab"></span></h2>
+  <figure>
+    <div class="play">
+    <img src="oqer_example.gif" width="1280" height="760" alt="Animation of one POPE question, 'Is there a person in the image?', on a photo of a bus. The full-precision model answers yes with margin +0.64. The 3-bit model flips to no at -0.41. The activation-weighted correction stays at no, -0.34. With OQER the answer returns to yes at +0.59."></div>
+    <figcaption><b>The problem:</b> 3-bit quantization flips answers that the full-precision model gave with a small margin. <b>What OQER does:</b> with the same extra storage as the usual correction, it repairs the part of the quantization error that moves the answer, and the answer comes back.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="how-h" id="method">
+  <h2 id="how-h">Method</h2>
+  <p>The pipeline figure of the paper. Select a component to look at it closely, or press the ▶ button to step through.</p>
+  <div class="steps" aria-label="Stages"><button type="button">Statistics</button><button type="button">Closed form</button><button type="button">Inference</button><button type="button">Full figure</button></div>
+  <div class="fs" id="fs" tabindex="0" role="group" aria-label="OQER pipeline figure" data-steps='[[0, 0, 40.4, 100], [40.4, 0, 30.2, 100], [70.6, 0, 29.4, 100], null]'><div class="fs-in"><img src="pipeline.png" width="1253" height="462" alt="Pipeline figure of OQER from the paper. Calibration on 200 label-free questions collects the input moment from forward passes and the output-gradient moment from a backward pass of the answer margin. Each layer then solves a weighted low-rank problem in closed form. At inference the low-rank term is added to the quantized layer, and the example answer is restored to yes."><div class="cv" data-from="0" style="left:0%;top:0%;width:40.4%;height:100%"></div><div class="cv" data-from="1" style="left:40.4%;top:0%;width:30.2%;height:100%"></div><div class="cv" data-from="2" style="left:70.6%;top:0%;width:29.4%;height:100%"></div></div><button type="button" class="start" aria-label="Next component">▶</button></div>
+  <p class="say" id="say" aria-live="polite"><span data-say><b>Calibration statistics.</b> On the frozen quantized model, 200 unlabelled questions give, for every linear layer, the input second moment C<sub>x</sub> = E[xx<sup>T</sup>] (forward) and the output-gradient second moment C<sub>g</sub> = E[gg<sup>T</sup>] with g = ∂z/∂y, the gradient of the answer margin z (one backward pass).</span><span data-say hidden><b>Objective and closed form.</b> For the residual ΔW = W<sub>FP16</sub> − W<sub>Q</sub>, the rank-r correction minimises ‖C<sub>g</sub><sup>1/2</sup>(ΔW − M)C<sub>x</sub><sup>1/2</sup>‖<sub>F</sub><sup>2</sup>, a first-order surrogate of the margin displacement. The minimiser is M* = C<sub>g</sub><sup>−1/2</sup> SVD<sub>r</sub>(C<sub>g</sub><sup>1/2</sup> ΔW C<sub>x</sub><sup>1/2</sup>) C<sub>x</sub><sup>−1/2</sup> = AB. With C<sub>g</sub> = I it reduces to activation-weighted reconstruction.</span><span data-say hidden><b>Inference.</b> Each linear computes y = W<sub>Q</sub>x + A(Bx) with FP16 factors of rank 64 (+0.40 bits/weight). On POPE item 1332 the margin moves from −0.41 (3-bit) to +0.59, against +0.64 for FP16.</span><span data-say hidden><b>Full pipeline.</b> Training-free and label-free, applied post hoc to a checkpoint from any quantizer (AWQ, MBQ, QIG), with the same storage as the activation-weighted correction.</span></p>
+  <div class="nav"><button type="button" id="prev">← Back</button><span class="mid"><span id="count">1 / 4</span><button type="button" id="all">Show all</button></span><button type="button" id="next">Next →</button></div>
+</section>
+
+<section aria-labelledby="res-h">
+  <h2 id="res-h">Results</h2>
+  <p><b>Answers that differ from the full-precision model.</b> Teacher disagreement is the share of questions on which a quantized model answers differently from its FP16 teacher (lower is better). At equal correction storage, OQER leaves the fewest disagreements on every quantizer and every backbone.</p>
+  <div class="scroll">
+  <table style="min-width:720px">
+    <thead>
+      <tr><th></th><th></th><th class="sep" colspan="2" style="text-align:center">Differs from FP16 (%) ↓</th><th class="sep" colspan="2" style="text-align:center">Accuracy (%)</th></tr>
+      <tr><th>Model</th><th>bits/weight</th><th class="sep">POPE</th><th>MME</th><th class="sep">POPE</th><th>MME</th></tr>
+    </thead>
+    <tbody>
+<tr class="grp"><td colspan="6">LLaVA-1.5-7B · AWQ</td></tr>
+<tr><td>3-bit, no correction</td><td>3.16</td><td>3.84</td><td>11.75</td><td>84.66</td><td>74.98</td></tr>
+<tr><td>+ activation-weighted</td><td>3.55</td><td>2.42</td><td>9.80</td><td>85.46</td><td>74.96</td></tr>
+<tr class="ours"><td>+ OQER (ours)</td><td>3.55</td><td>1.55</td><td>7.86</td><td>85.55</td><td>75.89</td></tr>
+<tr class="grp"><td colspan="6">LLaVA-1.5-7B · MBQ</td></tr>
+<tr><td>3-bit, no correction</td><td>3.16</td><td>3.42</td><td>10.66</td><td>84.90</td><td>75.15</td></tr>
+<tr><td>+ activation-weighted</td><td>3.55</td><td>2.16</td><td>9.00</td><td>85.75</td><td>75.62</td></tr>
+<tr class="ours"><td>+ OQER (ours)</td><td>3.55</td><td>1.52</td><td>7.99</td><td>85.64</td><td>76.02</td></tr>
+<tr class="grp"><td colspan="6">LLaVA-1.5-7B · QIG</td></tr>
+<tr><td>3-bit, no correction</td><td>3.16</td><td>4.47</td><td>10.95</td><td>84.28</td><td>75.53</td></tr>
+<tr><td>+ activation-weighted</td><td>3.55</td><td>2.05</td><td>10.83</td><td>85.59</td><td>74.73</td></tr>
+<tr class="ours"><td>+ OQER (ours)</td><td>3.55</td><td>1.50</td><td>8.93</td><td>85.42</td><td>75.86</td></tr>
+<tr class="grp"><td colspan="6">LLaVA-1.5-13B · AWQ</td></tr>
+<tr><td>3-bit, no correction</td><td>3.16</td><td>2.37</td><td>10.61</td><td>85.28</td><td>76.03</td></tr>
+<tr><td>+ activation-weighted</td><td>3.47</td><td>2.00</td><td>8.09</td><td>85.31</td><td>75.67</td></tr>
+<tr class="ours"><td>+ OQER (ours)</td><td>3.47</td><td>1.68</td><td>7.09</td><td>85.71</td><td>75.60</td></tr>
+<tr class="grp"><td colspan="6">Qwen2.5-VL-7B · AWQ</td></tr>
+<tr><td>3-bit, no correction</td><td>3.16</td><td>2.70</td><td>7.46</td><td>86.44</td><td>86.02</td></tr>
+<tr><td>+ activation-weighted</td><td>3.55</td><td>2.54</td><td>6.54</td><td>86.30</td><td>86.68</td></tr>
+<tr class="ours"><td>+ OQER (ours)</td><td>3.55</td><td>1.67</td><td>6.15</td><td>87.28</td><td>87.01</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Rank-64 corrections, mean of three calibration seeds. POPE covers its three splits, MME is per question. The target is agreement with the teacher. Accuracy moves less, because restoring the teacher also restores the teacher's own errors. If a full extra bit fits the budget, a 4-bit model keeps more answers on MME, so the correction is meant for a fixed checkpoint or a budget below one bit.</p>
+  <figure>
+    <img src="examples.jpg" width="1253" height="961" alt="Disagreement with the teacher by teacher-margin bin on Qwen2.5-VL-7B, and four images each with a large-margin question that every model keeps and a small-margin question that the 3-bit model flips and OQER keeps.">
+    <figcaption>Qwen2.5-VL-7B. Each image has one question every model keeps and one that the 3-bit model flips and OQER restores.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="cite-h">
+  <h2 id="cite-h">Citation</h2>
+  <pre>BibTeX will be added with the arXiv update.</pre>
+</section>
+
+<footer>Artificial Intelligence &amp; Bioinformatics Lab (AIBL), Seoul National University.</footer>
+</main>
+<script src="stepper.js"></script>
+</body>
+</html>
