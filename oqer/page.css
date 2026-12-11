@@ -1,6 +1,6 @@
 /* Layout idea: one centred column, example first, then a pipeline you click through. Single light theme by request. */
 :root{--bg:#ffffff;--ink:#101416;--sub:#3d4a4f;--line:#cfd9d8;--acc:#006666;--acc-soft:#e2f0ef;--bad:#b3261e;--bad-soft:#fbe9e7;
---display:"Manrope","Noto Sans KR",system-ui,sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+--display:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;--body:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
