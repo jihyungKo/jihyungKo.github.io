@@ -151,4 +151,13 @@ main>.lede{margin-top:-28px;font-size:18px;color:var(--ink)}
 .notes{font-size:14.5px;color:var(--sub)}
 .authors a{color:inherit;font-weight:inherit;text-decoration:none}
 .authors a:hover,.authors a:focus-visible{text-decoration:underline}
+.lab{text-align:center;font-size:16px;font-weight:600;margin:0 0 6px}
+.lab a,footer a{color:inherit;font-weight:inherit;text-decoration:none}
+.lab a:hover,.lab a:focus-visible,footer a:hover,footer a:focus-visible{text-decoration:underline}
 .authors sup,.affs sup,.notes sup{font-size:.68em;font-weight:600;line-height:0}
+/* alternating full-width section bands: grey, white, grey, white */
+main{gap:0}
+main>.lede{margin:32px 0 44px}
+main>section{padding:44px 0 52px}
+main>section:nth-of-type(odd){background:#f1f3f4;box-shadow:0 0 0 100vmax #f1f3f4;clip-path:inset(0 -100vmax)}
+figure,.scroll,pre{background:#fff}
