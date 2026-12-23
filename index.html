@@ -108,6 +108,8 @@
   ol.pubs li::before{content:"["counter(p)"]";position:absolute;left:0;top:18px;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.74rem;color:var(--accent)}
   .pub-title{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-weight:500;font-size:1.08rem;line-height:1.35}
   .pub-authors{font-size:.95rem;color:var(--ink-soft);margin-top:4px}
+  .pub-authors .au{color:inherit;text-decoration:none}
+  .pub-authors .au:hover,.pub-authors .au:focus-visible{text-decoration:underline}
   .pub-authors .me{color:var(--ink);font-weight:500;border-bottom:1.5px solid var(--accent)}
   .pub-venue{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.74rem;color:var(--ink-faint);margin-top:6px;letter-spacing:.02em}
   .badge{display:inline-block;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;margin-left:8px;border:1px solid var(--accent);color:var(--accent);border-radius:2px;vertical-align:middle}
@@ -212,20 +214,20 @@
     <ol class="pubs">
 
       <li>
-        <div class="pub-title"><a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models</a> <span class="badge review">Under Review</span></div>
-        <div class="pub-authors"><span class="me">Jihyung Ko</span>, Sanghyun Jo, Kyungsu Kim†</div>
-        <div class="pub-venue">Under review · First Author · <a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Project page</a></div>
+        <div class="pub-title"><a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models</a> <span class="badge accept">Accepted</span></div>
+        <div class="pub-authors"><span class="me">Jihyung Ko</span>, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, Kyungsu Kim†</div>
+        <div class="pub-venue"><a href="https://arxiv.org/abs/2612.20204" target="_blank" rel="noopener">arXiv:2612.20204</a> · ICLR 2027 · First Author · <a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Project page</a></div>
       </li>
 
       <li>
         <div class="pub-title"><a href="https://jihyungko.github.io/patchgate/" target="_blank" rel="noopener">Your VLM Knows the Objects It Won't Mention: Recovering Omission in a Single Pass while Reducing Hallucination</a> <span class="badge review">Under Review</span></div>
-        <div class="pub-authors"><span class="me">Jihyung Ko</span>*, Eunji Jung*, Hyeongsub Kim, Ziseok Lee, Jae Won Cho, Sanghyun Jo†, Kyungsu Kim†</div>
+        <div class="pub-authors"><span class="me">Jihyung Ko</span>*, Eunji Jung*, Hyeongsub Kim, Ziseok Lee, Jae Won Cho, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>†, Kyungsu Kim†</div>
         <div class="pub-venue"><a href="https://arxiv.org/abs/2608.21819" target="_blank" rel="noopener">arXiv:2608.21819</a> · Under review · Co-first Author · <a href="https://jihyungko.github.io/patchgate/" target="_blank" rel="noopener">Project page</a></div>
       </li>
 
       <li>
         <div class="pub-title"><a href="https://openreview.net/forum?id=emv2qsi3TG" target="_blank" rel="noopener">On the Collapse of Generative Paths: A Criterion and Correction for Diffusion Steering</a> <span class="badge accept">Accepted</span></div>
-        <div class="pub-authors">Ziseok Lee*†, Minyeong Hwang*, Wooyeol Lee, Sanghyun Jo, <span class="me">Jihyung Ko</span>, Young Bin Park, Jae-Mun Choi, Eunho Yang†, Kyungsu Kim†</div>
+        <div class="pub-authors">Ziseok Lee*†, Minyeong Hwang*, Wooyeol Lee, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, <span class="me">Jihyung Ko</span>, Young Bin Park, Jae-Mun Choi, Eunho Yang†, Kyungsu Kim†</div>
         <div class="pub-venue">ICML 2026</div>
       </li>
 
