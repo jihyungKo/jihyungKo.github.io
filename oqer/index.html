@@ -38,7 +38,7 @@
   <h2 id="ex-h">Example<span class="exlab" id="exlab"></span></h2>
   <figure>
     <div class="play">
-    <img src="oqer_example.gif" width="1280" height="760" alt="Animation of one POPE question, 'Is there a person in the image?', on a photo of a bus. The full-precision model answers yes with margin +0.64. The 3-bit model flips to no at -0.41. The activation-weighted correction stays at no, -0.34. With OQER the answer returns to yes at +0.59."></div>
+    <img src="oqer_example.gif?v=2f74de33" width="1280" height="760" alt="Animation of one POPE question, 'Is there a person in the image?', on a photo of a bus. The full-precision model answers yes with margin +0.64. The 3-bit model flips to no at -0.41. The activation-weighted correction stays at no, -0.34. With OQER the answer returns to yes at +0.59."></div>
     <figcaption><b>The problem:</b> 3-bit quantization flips answers that the full-precision model gave with a small margin. <b>What OQER does:</b> with the same extra storage as the usual correction, it repairs the part of the quantization error that moves the answer, and the answer comes back.</figcaption>
   </figure>
 </section>
