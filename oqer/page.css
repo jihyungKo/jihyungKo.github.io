@@ -149,11 +149,11 @@ main>.lede{margin-top:-28px;font-size:18px;color:var(--ink)}
 .authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;font-size:18px;font-weight:600;color:var(--acc);margin-top:6px}
 .affs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:15.5px;color:var(--ink)}
 .notes{font-size:14.5px;color:var(--sub)}
-.authors a{color:inherit;font-weight:inherit;text-decoration:none}
-.authors a:hover,.authors a:focus-visible{text-decoration:underline}
+.authors a{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.authors a:hover{text-decoration-thickness:3px}
 .lab{text-align:center;font-size:16px;font-weight:600;margin:0 0 6px}
-.lab a,footer a{color:inherit;font-weight:inherit;text-decoration:none}
-.lab a:hover,.lab a:focus-visible,footer a:hover,footer a:focus-visible{text-decoration:underline}
+.lab a,footer a{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.lab a:hover,footer a:hover{text-decoration-thickness:3px}
 .authors sup,.affs sup,.notes sup{font-size:.68em;font-weight:600;line-height:0}
 /* alternating full-width section bands: grey, white, grey, white */
 main{gap:0}
