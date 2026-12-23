@@ -108,8 +108,8 @@
   ol.pubs li::before{content:"["counter(p)"]";position:absolute;left:0;top:18px;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.74rem;color:var(--accent)}
   .pub-title{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-weight:500;font-size:1.08rem;line-height:1.35}
   .pub-authors{font-size:.95rem;color:var(--ink-soft);margin-top:4px}
-  .pub-authors .au{color:inherit;text-decoration:none}
-  .pub-authors .au:hover,.pub-authors .au:focus-visible{text-decoration:underline}
+  .au{color:inherit;text-decoration:none}
+  .au:hover,.au:focus-visible{text-decoration:underline}
   .pub-authors .me{color:var(--ink);font-weight:500;border-bottom:1.5px solid var(--accent)}
   .pub-venue{font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.74rem;color:var(--ink-faint);margin-top:6px;letter-spacing:.02em}
   .badge{display:inline-block;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;margin-left:8px;border:1px solid var(--accent);color:var(--accent);border-radius:2px;vertical-align:middle}
@@ -150,6 +150,19 @@
     .tag:hover,.contact a:hover{color:inherit}
   }
 </style>
+<script>
+/* If a newer version of this page is deployed, refresh the cached copy and reload once. */
+(function(){
+  if(!/^http/.test(location.protocol)||!window.fetch)return;
+  fetch(location.pathname+location.search,{cache:'reload'}).then(function(r){
+    var m=r.ok&&r.headers.get('last-modified');
+    if(!m||Date.parse(m)<=Date.parse(document.lastModified))return;
+    if(sessionStorage.getItem('fresh:'+location.pathname)===m)return;
+    sessionStorage.setItem('fresh:'+location.pathname,m);
+    location.reload();
+  }).catch(function(){});
+})();
+</script>
 </head>
 <body>
 <div class="topbar">
@@ -180,7 +193,7 @@
 
   <section>
     <h2>Profile</h2>
-    <p class="lead">Graduate researcher at Seoul National University's AIBL Lab (advisor: Prof. Kyungsu Kim), working on lightweight and reliable vision-language models for both general and medical domains. Prior industry experience as an AI engineer at Gauss Labs building semiconductor metrology and inspection systems. Interests span multimodal hallucination, model interpretability, computer vision, and end-to-end ML systems.</p>
+    <p class="lead">Graduate researcher at Seoul National University's AIBL Lab (advisor: Prof. <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a>), working on lightweight and reliable vision-language models for both general and medical domains. Prior industry experience as an AI engineer at Gauss Labs building semiconductor metrology and inspection systems. Interests span multimodal hallucination, model interpretability, computer vision, and end-to-end ML systems.</p>
   </section>
 
   <section>
@@ -189,7 +202,7 @@
       <div class="when">2025 — present</div>
       <div class="what">
         <div class="t">Integrated M.S.&ndash;Ph.D. Program, Seoul National University</div>
-        <div class="s"><a href="https://gsai.snu.ac.kr/en/" target="_blank" rel="noopener">Interdisciplinary Program in Artificial Intelligence (IPAI)</a> · <a href="https://aibl.snu.ac.kr/" target="_blank" rel="noopener">AIBL Lab</a> · Advisor: Prof. Kyungsu Kim</div>
+        <div class="s"><a href="https://gsai.snu.ac.kr/en/" target="_blank" rel="noopener">Interdisciplinary Program in Artificial Intelligence (IPAI)</a> · <a href="https://aibl.snu.ac.kr/" target="_blank" rel="noopener">AIBL Lab</a> · Advisor: Prof. <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a></div>
         <div class="d">Research on lightweight general &amp; medical vision-language models, multimodal hallucination, and interpretability.</div>
       </div>
     </div>
@@ -215,19 +228,19 @@
 
       <li>
         <div class="pub-title"><a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models</a> <span class="badge accept">Accepted</span></div>
-        <div class="pub-authors"><span class="me">Jihyung Ko</span>, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, Kyungsu Kim†</div>
+        <div class="pub-authors"><span class="me">Jihyung Ko</span>, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a>†</div>
         <div class="pub-venue"><a href="https://arxiv.org/abs/2612.20204" target="_blank" rel="noopener">arXiv:2612.20204</a> · ICLR 2027 · First Author · <a href="https://jihyungko.github.io/oqer/" target="_blank" rel="noopener">Project page</a></div>
       </li>
 
       <li>
         <div class="pub-title"><a href="https://jihyungko.github.io/patchgate/" target="_blank" rel="noopener">Your VLM Knows the Objects It Won't Mention: Recovering Omission in a Single Pass while Reducing Hallucination</a> <span class="badge review">Under Review</span></div>
-        <div class="pub-authors"><span class="me">Jihyung Ko</span>*, Eunji Jung*, Hyeongsub Kim, Ziseok Lee, Jae Won Cho, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>†, Kyungsu Kim†</div>
+        <div class="pub-authors"><span class="me">Jihyung Ko</span>*, Eunji Jung*, Hyeongsub Kim, Ziseok Lee, Jae Won Cho, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>†, <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a>†</div>
         <div class="pub-venue"><a href="https://arxiv.org/abs/2608.21819" target="_blank" rel="noopener">arXiv:2608.21819</a> · Under review · Co-first Author · <a href="https://jihyungko.github.io/patchgate/" target="_blank" rel="noopener">Project page</a></div>
       </li>
 
       <li>
         <div class="pub-title"><a href="https://openreview.net/forum?id=emv2qsi3TG" target="_blank" rel="noopener">On the Collapse of Generative Paths: A Criterion and Correction for Diffusion Steering</a> <span class="badge accept">Accepted</span></div>
-        <div class="pub-authors">Ziseok Lee*†, Minyeong Hwang*, Wooyeol Lee, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, <span class="me">Jihyung Ko</span>, Young Bin Park, Jae-Mun Choi, Eunho Yang†, Kyungsu Kim†</div>
+        <div class="pub-authors">Ziseok Lee*†, Minyeong Hwang*, Wooyeol Lee, <a class="au" href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a>, <span class="me">Jihyung Ko</span>, Young Bin Park, Jae-Mun Choi, Eunho Yang†, <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a>†</div>
         <div class="pub-venue">ICML 2026</div>
       </li>
 
@@ -247,7 +260,7 @@
       <div class="when">2025.03 — present</div>
       <div class="what">
         <div class="t"><a href="https://aibl.snu.ac.kr/" target="_blank" rel="noopener">Graduate Researcher — AIBL Lab, SNU IPAI</a></div>
-        <div class="s">Advisor: Prof. Kyungsu Kim</div>
+        <div class="s">Advisor: Prof. <a class="au" href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a></div>
         <ul>
           <li>Core research on lightweight foundational technology for general-purpose and medical vision-language models.</li>
           <li>Training-free hallucination mitigation for VLMs via patch-level evidence projection.</li>

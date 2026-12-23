@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OQER project page</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="page.css?v=bab0ae23">
+<script>
+/* If a newer version of this page is deployed, refresh the cached copy and reload once. */
+(function(){
+  if(!/^http/.test(location.protocol)||!window.fetch)return;
+  fetch(location.pathname+location.search,{cache:'reload'}).then(function(r){
+    var m=r.ok&&r.headers.get('last-modified');
+    if(!m||Date.parse(m)<=Date.parse(document.lastModified))return;
+    if(sessionStorage.getItem('fresh:'+location.pathname)===m)return;
+    sessionStorage.setItem('fresh:'+location.pathname,m);
+    location.reload();
+  }).catch(function(){});
+})();
+</script>
 </head>
 <body>
 <main>
@@ -13,7 +26,7 @@
 <header class="head">
   <div class="brand"><span class="name">OQER</span><span class="badge">ICLR 2027</span></div>
   <h1>Fixing the Errors That Flip Answers: Output-Weighted Low-Rank Correction for Quantized Vision-Language Models</h1>
-  <p class="authors"><span><a href="https://jihyungko.github.io/" target="_blank" rel="noopener">Jihyung Ko</a><sup>1</sup></span><span><a href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a><sup>1</sup></span><span>Kyungsu Kim<sup>1†</sup></span></p>
+  <p class="authors"><span><a href="https://jihyungko.github.io/" target="_blank" rel="noopener">Jihyung Ko</a><sup>1</sup></span><span><a href="https://shjo-april.github.io/" target="_blank" rel="noopener">Sanghyun Jo</a><sup>1</sup></span><span><a href="https://aibl.snu.ac.kr/pi-information" target="_blank" rel="noopener">Kyungsu Kim</a><sup>1†</sup></span></p>
   <p class="affs"><span><sup>1</sup> Seoul National University</span></p>
   <p class="notes"><sup>†</sup> Corresponding author</p>
   <div class="links"><a href="https://arxiv.org/abs/2612.20204">arXiv 2612.20204</a><span>Code · on publication</span></div>
@@ -92,6 +105,6 @@
 
 <footer>Artificial Intelligence &amp; Bioinformatics Lab (AIBL), Seoul National University.</footer>
 </main>
-<script src="stepper.js"></script>
+<script src="stepper.js?v=2688fa6d"></script>
 </body>
 </html>
